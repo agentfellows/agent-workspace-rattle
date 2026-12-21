@@ -1,0 +1,14 @@
+# elapsed_ms action arguments
+0 net github.com 22
+1 net github.com 443
+2 net REGISTRY.npmjs.org. 443
+3 net npmjs.org 443
+4 net 127.0.0.1 443
+# model, uncached input, output, cache reads, 5m writes, 1h writes
+5 call other 1 2 3 4 5
+6 call claude-haiku-4-5 10 20 500 5 5
+7 call claude-sonnet-4-6 50 15 100 0 0
+8 call claude-haiku-4-5 1 1 0 0 0
+60000 call claude-haiku-4-5 1 1 0 0 0
+60001 revoke
+60002 call claude-haiku-4-5 1 1 0 0 0

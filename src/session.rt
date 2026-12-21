@@ -1,0 +1,109 @@
+#![dialect(Rust)]
+
+mod network;
+use network::{Rule, allows};
+
+// A zero cap means unlimited. Test the cap before admitting the next call.
+#[total]
+fn exhausted(spent: u64, cap: u64) -> bool
+    ensures { result ≡ cond (eqb cap 0) false (cond (ltb spent cap) false true) }
+{
+    cap != 0 && spent >= cap
+}
+
+struct Session {
+    token_cap: u64,
+    cost_cap: f64,
+    requests: u64,
+    tokens: u64,
+    cost: f64,
+}
+
+impl Session {
+    fn call(&mut self, allowed: bool, usage: [u64; 5], rates: [f64; 5]) -> &'static str {
+        if exhausted(self.tokens, self.token_cap) {
+            return "tokens";
+        }
+        if self.cost_cap > 0.0 && self.cost >= self.cost_cap {
+            return "cost";
+        }
+        if !allowed {
+            return "model";
+        }
+        // input, output, reads, 5m writes, 1h writes. Reads are only billed in USD.
+        self.tokens += usage[0] + usage[1] + usage[3] + usage[4];
+        let mut price = 0.0;
+        for i in 0..5 {
+            price += usage[i] as f64 * rates[i] / 1_000_000.0;
+        }
+        self.cost += price;
+        self.requests += 1;
+        "consumed"
+    }
+}
+
+// Input is the trusted, normalized trace produced by replay/main.go.
+fn main() {
+    let input = std::fs::read_to_string("session.txt").unwrap();
+    let mut f = input.split_whitespace();
+    let deadline: u64 = f.next().unwrap().parse().unwrap();
+    let mut session = Session {
+        token_cap: f.next().unwrap().parse().unwrap(),
+        cost_cap: f.next().unwrap().parse().unwrap(),
+        requests: 0, tokens: 0, cost: 0.0,
+    };
+    let allow_all = f.next().unwrap() == "true";
+    let n: usize = f.next().unwrap().parse().unwrap();
+    let mut models = Vec::new();
+    for _ in 0..n {
+        models.push(f.next().unwrap());
+    }
+    let count: usize = f.next().unwrap().parse().unwrap();
+    let mut rules = Vec::new();
+    for _ in 0..count {
+        rules.push(Rule {
+            host: f.next().unwrap(),
+            port: f.next().unwrap().parse().unwrap(),
+            wildcard: f.next().unwrap() == "true",
+        });
+    }
+    let mut revoked = false;
+    let mut seq = 0u64;
+    while let Some(time) = f.next() {
+        let t: u64 = time.parse().unwrap();
+        let action = f.next().unwrap();
+        let stopped = if revoked { "revoked" } else if t >= deadline { "expired" } else { "" };
+        let result = match action {
+            "revoke" => {
+                revoked = true;
+                "revoked"
+            }
+            "net" => {
+                let host = f.next().unwrap();
+                let port: u16 = f.next().unwrap().parse().unwrap();
+                let literal = f.next().unwrap() == "true";
+                if stopped != "" { stopped }
+                else if literal { "ip_literal" }
+                else if allow_all || allows(&rules, host, port) { "allow" }
+                else { "not_allowed" }
+            }
+            "call" => {
+                let model = f.next().unwrap();
+                let mut usage = [0u64; 5];
+                let mut rates = [0.0f64; 5];
+                for i in 0..5 {
+                    usage[i] = f.next().unwrap().parse().unwrap();
+                }
+                for i in 0..5 {
+                    rates[i] = f.next().unwrap().parse().unwrap();
+                }
+                if stopped != "" { stopped }
+                else { session.call(models.is_empty() || models.contains(&model), usage, rates) }
+            }
+            _ => panic!("unknown trace action"),
+        };
+        seq += 1;
+        println!("{} {} {} {} {} {} {}", seq, t / 1_000_000, action, result,
+            session.requests, session.tokens, (session.cost * 1e9).round() as u64);
+    }
+}

@@ -1,0 +1,45 @@
+#![dialect(Rust)]
+
+use std::hint::black_box;
+use std::time::Instant;
+
+mod network;
+use network::{Rule, allows};
+
+fn main() {
+    let input = std::fs::read_to_string("cases.txt").unwrap();
+    let mut fields = input.split_whitespace();
+    let n: usize = fields.next().unwrap().parse().unwrap();
+    let batch: usize = fields.next().unwrap().parse().unwrap();
+    let rounds: usize = fields.next().unwrap().parse().unwrap();
+    let mut rules = Vec::new();
+    for _ in 0..n {
+        rules.push(Rule {
+            host: fields.next().unwrap(),
+            port: fields.next().unwrap().parse().unwrap(),
+            wildcard: fields.next().unwrap() == "true",
+        });
+    }
+    let mut queries = Vec::new();
+    while let Some(host) = fields.next() {
+        let port: u16 = fields.next().unwrap().parse().unwrap();
+        let expected = fields.next().unwrap() == "true";
+        assert_eq!(allows(&rules, host, port), expected);
+        if queries.len() < batch {
+            queries.push((host, port));
+        }
+    }
+    assert_eq!(queries.len(), batch);
+    let mut hits = 0usize;
+    let start = Instant::now();
+    for _ in 0..rounds {
+        for &(host, port) in &queries {
+            if allows(black_box(&rules), host, port) {
+                hits += 1;
+            }
+        }
+    }
+    let elapsed = start.elapsed().as_nanos();
+    assert_eq!(hits, rounds * 4);
+    println!("{}", elapsed);
+}

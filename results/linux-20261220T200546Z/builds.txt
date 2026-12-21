@@ -1,0 +1,62 @@
+go version go1.26.8 linux/amd64
+rustc 1.100.1 (20ddd0171 2026-11-25)
+sample 0
+go-control
+real 0.14
+user 0.16
+sys 0.09
+rustc-control
+rustc 1.100.1 (20ddd0171 2026-11-25)
+real 0.25
+user 0.21
+sys 0.06
+sample 1
+go-control
+real 0.11
+user 0.14
+sys 0.07
+rustc-control
+rustc 1.100.1 (20ddd0171 2026-11-25)
+real 0.25
+user 0.20
+sys 0.07
+sample 2
+go-control
+real 0.11
+user 0.13
+sys 0.08
+rustc-control
+rustc 1.100.1 (20ddd0171 2026-11-25)
+real 0.25
+user 0.20
+sys 0.07
+sample 3
+go-control
+real 0.11
+user 0.12
+sys 0.08
+rustc-control
+rustc 1.100.1 (20ddd0171 2026-11-25)
+real 0.25
+user 0.19
+sys 0.08
+sample 4
+go-control
+real 0.11
+user 0.13
+sys 0.07
+rustc-control
+rustc 1.100.1 (20ddd0171 2026-11-25)
+real 0.24
+user 0.20
+sys 0.06
+sample 5
+go-control
+real 0.11
+user 0.14
+sys 0.07
+rustc-control
+rustc 1.100.1 (20ddd0171 2026-11-25)
+real 0.25
+user 0.20
+sys 0.06

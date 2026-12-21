@@ -1,0 +1,40 @@
+#![dialect(Rust)]
+
+pub struct Rule<'a> {
+    pub host: &'a str,
+    pub port: u16,
+    pub wildcard: bool,
+}
+
+// Port zero in a parsed rule means HTTP or HTTPS. This is the first proof target.
+#[total]
+fn permits_port(rule: u16, port: u16) -> bool
+    ensures { result ≡ cond (eqb rule 0) (cond (eqb port 80) true (eqb port 443)) (eqb port rule) }
+{
+    if rule == 0 {
+        port == 80 || port == 443
+    } else {
+        port == rule
+    }
+}
+
+pub fn allows(rules: &[Rule<'_>], host: &str, port: u16) -> bool {
+    let lower = host.to_ascii_lowercase();
+    let h = lower.strip_suffix('.').unwrap_or(&lower);
+    for r in rules {
+        if !permits_port(r.port, port) {
+            continue;
+        }
+        if r.wildcard {
+            if h.len() > r.host.len() && h.as_bytes()[h.len() - r.host.len() - 1] == b'.'
+                && h.ends_with(r.host)
+            {
+                return true;
+            }
+        } else if h == r.host {
+            return true;
+        }
+    }
+    false
+}
+

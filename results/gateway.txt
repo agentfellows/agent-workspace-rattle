@@ -1,0 +1,15 @@
+goos: darwin
+goarch: arm64
+cpu: Apple M5 Pro
+BenchmarkMessages     	   28598	     11303 ns/op	   45575 B/op	      98 allocs/op
+BenchmarkMessages     	   31665	     11323 ns/op	   45575 B/op	      98 allocs/op
+BenchmarkMessages     	   30974	     12298 ns/op	   45575 B/op	      98 allocs/op
+BenchmarkMessages     	   31516	     11464 ns/op	   45575 B/op	      98 allocs/op
+BenchmarkMessages     	   32119	     11297 ns/op	   45575 B/op	      98 allocs/op
+BenchmarkMessages-4   	   53059	      6784 ns/op	   45640 B/op	      98 allocs/op
+BenchmarkMessages-4   	   52668	      6805 ns/op	   45642 B/op	      98 allocs/op
+BenchmarkMessages-4   	   54788	      6578 ns/op	   45642 B/op	      98 allocs/op
+BenchmarkMessages-4   	   53805	      6737 ns/op	   45642 B/op	      98 allocs/op
+BenchmarkMessages-4   	   54573	      6726 ns/op	   45641 B/op	      98 allocs/op
+PASS
+ok  	command-line-arguments	4.558s

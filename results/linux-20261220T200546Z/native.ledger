@@ -1,0 +1,12 @@
+1 0 net allow 0 0 0
+2 1 net not_allowed 0 0 0
+3 2 net allow 0 0 0
+4 3 net not_allowed 0 0 0
+5 4 net ip_literal 0 0 0
+6 5 call model 0 0 0
+7 6 call consumed 1 40 176250
+8 7 call consumed 2 105 581250
+9 8 call tokens 2 105 581250
+10 60000 call expired 2 105 581250
+11 60001 revoke revoked 2 105 581250
+12 60002 call revoked 2 105 581250

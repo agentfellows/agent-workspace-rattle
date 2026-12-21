@@ -1,0 +1,15 @@
+goos: linux
+goarch: amd64
+cpu: AMD EPYC-Milan Processor
+BenchmarkMessages     	   25261	     13995 ns/op	   45577 B/op	      98 allocs/op
+BenchmarkMessages     	   26056	     13678 ns/op	   45577 B/op	      98 allocs/op
+BenchmarkMessages     	   26036	     13879 ns/op	   45577 B/op	      98 allocs/op
+BenchmarkMessages     	   26305	     13538 ns/op	   45577 B/op	      98 allocs/op
+BenchmarkMessages     	   26386	     13521 ns/op	   45577 B/op	      98 allocs/op
+BenchmarkMessages-4   	   38080	      9550 ns/op	   45695 B/op	      98 allocs/op
+BenchmarkMessages-4   	   37902	      9656 ns/op	   45699 B/op	      98 allocs/op
+BenchmarkMessages-4   	   35374	      9945 ns/op	   45702 B/op	      98 allocs/op
+BenchmarkMessages-4   	   35810	      9820 ns/op	   45698 B/op	      98 allocs/op
+BenchmarkMessages-4   	   35685	     10131 ns/op	   45695 B/op	      98 allocs/op
+PASS
+ok  	command-line-arguments	4.801s

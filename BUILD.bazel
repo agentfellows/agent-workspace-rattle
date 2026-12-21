@@ -1,0 +1,16 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "matcher",
+    deps = ["@rattle//library/std"],
+    o3 = True,
+    debug_assertions = False,
+)
+
+rattle_binary(
+    name = "session",
+    root = "src/session.rt",
+    deps = ["@rattle//library/std"],
+    o3 = True,
+    debug_assertions = False,
+)

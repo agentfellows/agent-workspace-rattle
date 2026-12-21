@@ -1,0 +1,12 @@
+version: 1
+name: replay
+duration: 1m
+agent:
+  model: claude-haiku-4-5
+  small_model: claude-sonnet-4-6
+network:
+  egress: deny
+  allow: [github.com:22, "*.npmjs.org"]
+budget:
+  tokens: 100
+  cost_usd: 1.0

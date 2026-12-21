@@ -1,0 +1,7 @@
+/toolchain
+/bazel-*
+/MODULE.bazel.lock
+
+/results/*.tgz
+.DS_Store
+/writing/

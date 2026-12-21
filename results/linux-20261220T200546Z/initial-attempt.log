@@ -1,0 +1,134 @@
+Architecture:                            x86_64
+CPU op-mode(s):                          32-bit, 64-bit
+Address sizes:                           40 bits physical, 48 bits virtual
+Byte Order:                              Little Endian
+CPU(s):                                  16
+On-line CPU(s) list:                     0-15
+Vendor ID:                               AuthenticAMD
+Model name:                              AMD EPYC-Milan Processor
+CPU family:                              25
+Model:                                   1
+Thread(s) per core:                      2
+Core(s) per socket:                      8
+Socket(s):                               1
+Stepping:                                1
+BogoMIPS:                                4393.90
+Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm rep_good nopl xtopology cpuid extd_apicid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt aes xsave avx f16c rdrand hypervisor lahf_lm cmp_legacy cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw topoext perfctr_core ssbd ibrs ibpb stibp vmmcall fsgsbase bmi1 avx2 smep bmi2 erms invpcid rdseed adx smap clflushopt clwb sha_ni xsaveopt xsavec xgetbv1 xsaves clzero xsaveerptr wbnoinvd arat umip pku ospke rdpid fsrm
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+L1d cache:                               256 KiB (8 instances)
+L1i cache:                               256 KiB (8 instances)
+L2 cache:                                4 MiB (8 instances)
+L3 cache:                                32 MiB (1 instance)
+NUMA node(s):                            1
+NUMA node0 CPU(s):                       0-15
+Vulnerability Gather data sampling:      Not affected
+Vulnerability Ghostwrite:                Not affected
+Vulnerability Indirect target selection: Not affected
+Vulnerability Itlb multihit:             Not affected
+Vulnerability L1tf:                      Not affected
+Vulnerability Mds:                       Not affected
+Vulnerability Meltdown:                  Not affected
+Vulnerability Mmio stale data:           Not affected
+Vulnerability Old microcode:             Not affected
+Vulnerability Reg file data sampling:    Not affected
+Vulnerability Retbleed:                  Not affected
+Vulnerability Spec rstack overflow:      Vulnerable: Safe RET, no microcode
+Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+Vulnerability Spectre v2:                Mitigation; Retpolines; IBPB conditional; IBRS_FW; STIBP conditional; RSB filling; PBRSB-eIBRS Not affected; BHI Not affected
+Vulnerability Srbds:                     Not affected
+Vulnerability Tsa:                       Vulnerable: No microcode
+Vulnerability Tsx async abort:           Not affected
+Vulnerability Vmscape:                   Not affected
+               total        used        free      shared  buff/cache   available
+Mem:            61Gi       1.8Gi        46Gi       5.2Mi        13Gi        59Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda1       338G   15G  310G   5% /
+go version go1.26.8 linux/amd64
+rustc 1.100.1 (20ddd0171 2026-11-25)
+Computing main repo mapping: 
+Loading: 
+Loading: 0 packages loaded
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+Analyzing: 2 targets (0 packages loaded, 0 targets configured)
+
+INFO: Analyzed 2 targets (2 packages loaded, 175 targets configured).
+[10 / 68] Running the bodies step of @rattle//library/core:core; 0s processwrapper-sandbox ... (3 actions, 2 running)
+[26 / 68] Checking the logic of @rattle//bazel:checked_logic; 1s processwrapper-sandbox ... (3 actions, 1 running)
+[28 / 68] Checking the logic of @rattle//bazel:checked_logic; 2s processwrapper-sandbox
+[29 / 68] [Prepa] Checking the logic of @rattle//bazel:checked_linux_logic
+[30 / 68] Checking the logic of @rattle//bazel:checked_linux_logic; 1s processwrapper-sandbox ... (2 actions running)
+[31 / 68] Checking the contracts of @rattle//library/core:core; 4s processwrapper-sandbox
+[31 / 68] Checking the contracts of @rattle//library/core:core; 15s processwrapper-sandbox
+[32 / 68] [Prepa] Checking the contracts of @rattle//library/global:global ... (4 actions, 0 running)
+[36 / 68] Checking the contracts of @rattle//library/os:os; 1s processwrapper-sandbox ... (4 actions running)
+[40 / 68] Checking the theorem of @rattle//library/core:core; 3s processwrapper-sandbox ... (4 actions running)
+[43 / 68] Checking the theorem of @rattle//library/core:core; 4s processwrapper-sandbox ... (5 actions, 4 running)
+[46 / 68] Checking the theorem of @rattle//library/core:core; 6s processwrapper-sandbox ... (4 actions, 3 running)
+[48 / 68] Checking the theorem of @rattle//library/core:core; 7s processwrapper-sandbox ... (5 actions, 2 running)
+[48 / 68] Checking the theorem of @rattle//library/core:core; 8s processwrapper-sandbox ... (5 actions running)
+[49 / 68] Checking the theorem of @rattle//library/core:core; 9s processwrapper-sandbox ... (4 actions running)
+[50 / 68] Checking the theorem of @rattle//library/core:core; 16s processwrapper-sandbox ... (4 actions, 3 running)
+[51 / 68] Checking the theorem of @rattle//library/core:core; 18s processwrapper-sandbox ... (3 actions running)
+[52 / 68] Checking the theorem of @rattle//library/core:core; 19s processwrapper-sandbox ... (3 actions, 2 running)
+[53 / 68] Checking the theorem of @rattle//library/core:core; 21s processwrapper-sandbox ... (2 actions running)
+[53 / 68] Checking the theorem of @rattle//library/core:core; 32s processwrapper-sandbox ... (2 actions running)
+[56 / 68] Checking the theorem of @rattle//library/core:core; 34s processwrapper-sandbox ... (4 actions running)
+ERROR: /home/bench/experiment/BUILD.bazel:3:14: Checking the theorem of //:matcher failed: (Exit 1): rattle failed: error executing RattleTheorem command (from _binary rule target //:matcher) bazel-out/k8-fastbuild/bin/external/rattle+/rattle theorem --crate-name matcher --no-debug-assertions matcher --output bazel-out/k8-fastbuild/bin/matcher.theorem --threads 12 --logic-hashes ... (remaining 105 arguments skipped)
+
+Use --sandbox_debug to see verbose messages from the sandbox and retain the sandbox build root for debugging
+error: `network-permits_port` has goals that proofs/ doesn't answer
+  --> src/network.rt:11:1
+   |
+11 | fn permits_port(rule: u16, port: u16) -> bool
+   | ^
+      this-call : ThisCall
+      args : { rule : ℕ; port : ℕ; }
+      ranges : { rule : args.rule < (2 ^ 16); port : args.port < (2 ^ 16); }
+      if-rule-eq0 : { value : Bool; branch :
+      | inl way
+        if-rule-eq0 : { is : args.rule ≡ 0; }
+        after-if-port-eq80 : { value : Bool; branch :
+        | inl way
+          after-if-port-eq80-then-rule-eq0 : { branch :
+          | inl way
+            if-port-eq80 : { is : args.port ≡ 80; }
+          | inr way
+            if-port-eq80 : { is : ¬ (args.port ≡ 80); }
+            if-port-eq443 : { is : args.port ≡ 443; }
+          }
+          value-is : after-if-port-eq80.value ≡ true
+        | inr way
+          if-port-eq80 : { is : ¬ (args.port ≡ 80); }
+          if-port-eq443 : { is : ¬ (args.port ≡ 443); }
+          value-is : after-if-port-eq80.value ≡ false
+        }
+        value-is : if-rule-eq0.value ≡ after-if-port-eq80.value
+      | inr way
+        if-rule-eq0 : { is : ¬ (args.rule ≡ 0); }
+        value-is : if-rule-eq0.value ≡ eqb args.port args.rule
+      }
+    goal returns, line 18 : ⟦result ≡ cond (eqb rule 0) (cond (eqb port 80) true (eqb port 443)) (eqb port rule)⟧ where rule = args.rule, port = args.port, result = if-rule-eq0.value
+    to have the default tactic try every goal, put this line in proofs/Lib.antt:
+      pub from Rattle.core.specs.Lemmas.Auto use auto as default_tactic
+    or answer each goal in proofs/, like this:
+      from RattleGenerated.Prelude use ThisTarget
+      mod proofs ⦃this_target : ThisTarget⦄ where
+      from Rattle.matcher.crate.needs use network-permits_port-returns-goal
+      pub network-permits_port-returns {𝓁} : network-permits_port-returns-goal {𝓁}
+      -- A tactic sees inside an `unfoldable` spec only with the line `unfolding NAME` here.
+      network-permits_port-returns known = grind_qf
+
+found 1 error
+[59 / 68] Checking the theorem of @rattle//library/core:core; 36s processwrapper-sandbox
+Use --verbose_failures to see the command lines of failed build steps.
+INFO: Elapsed time: 66.399s, Critical Path: 65.69s
+INFO: 60 processes: 11 internal, 49 processwrapper-sandbox.
+ERROR: Build did NOT complete successfully
+Failed at line 34. See results/linux-20261220T194047Z/run.log
+
+real	1m6.424s
+user	0m0.064s
+sys	0m0.067s
